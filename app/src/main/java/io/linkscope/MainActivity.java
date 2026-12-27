@@ -3,9 +3,7 @@ package io.linkscope;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
-import android.content.ComponentName;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
@@ -189,10 +187,6 @@ public final class MainActivity extends Activity {
         availability.addView(comparisons);
         add(availability, text("Отдельные проверки Cloudflare и Google помогают заметить частичную доступность. Причину сбоя по ним определить нельзя.", 14, MUTED, false), 8);
 
-        heading(root, "Виджет", 22, 24);
-        LinearLayout widget = panel(root, 10);
-        widget.addView(text("Показывает VPN, задержку, страну и последний замер скорости. Обновляется по кнопке и примерно каждые 30 минут по расписанию Android.", 14, MUTED, false));
-        add(widget, button("Добавить на главный экран", false, v -> pinWidget()), 10);
     }
 
     private void render() {
@@ -281,14 +275,6 @@ public final class MainActivity extends Activity {
                     .setNegativeButton("Закрыть", null).show();
             return;
         }
-        new AlertDialog.Builder(this).setTitle("Замер скорости")
-                .setMessage("Тест LibreSpeed передаст до 6 МБ. На мобильной сети этот объём расходуется из вашего тарифа.")
-                .setPositiveButton("Запустить", (dialog, which) -> runSpeed(target))
-                .setNegativeButton("Отмена", null).show();
-    }
-
-    private void runSpeed(String target) {
-        if (busy) return;
         busy = true;
         currentTest.setText("Измеряем…");
         setNotice("Измеряем скорость. Это может занять несколько секунд.");
@@ -323,16 +309,6 @@ public final class MainActivity extends Activity {
             startActivity(new Intent(Settings.ACTION_VPN_SETTINGS));
         } catch (ActivityNotFoundException e) {
             startActivity(new Intent(Settings.ACTION_SETTINGS));
-        }
-    }
-
-    private void pinWidget() {
-        AppWidgetManager manager = AppWidgetManager.getInstance(this);
-        if (!manager.isRequestPinAppWidgetSupported() ||
-                !manager.requestPinAppWidget(new ComponentName(this, ScopeWidget.class), null, null)) {
-            new AlertDialog.Builder(this).setTitle("Добавление виджета")
-                    .setMessage("Удерживайте свободное место на главном экране, затем выберите «Виджеты» → LinkScope.")
-                    .setPositiveButton("Понятно", null).show();
         }
     }
 
