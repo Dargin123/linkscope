@@ -46,18 +46,23 @@ public final class ScopeWidget extends AppWidgetProvider {
                 && latest.route().equals(active.label());
         RemoteViews view = new RemoteViews(context.getPackageName(), R.layout.scope_widget);
         String vpn = active.vpn() ? "VPN вкл." : "VPN выкл.";
-        String status = same ? latest.status() : "Ожидает проверки";
-        String detail = active.label();
-        if (same) {
-            detail = (latest.ping() < 0 ? "— мс" : latest.ping() + " мс")
-                    + (latest.country().isEmpty() ? "" : " · " + latest.country())
-                    + " · " + time(latest.time());
-        }
+        String status = same ? switch (latest.status()) {
+            case "Интернет доступен" -> "Связь есть";
+            case "Частичная доступность" -> "Доступ частичный";
+            case "Сервисы недоступны" -> "Нет ответа";
+            default -> latest.status();
+        } : "Ожидает проверки";
+        String route = same && !latest.country().isEmpty() ? vpn + " · " + latest.country() : vpn;
+        String latency = same
+                ? (latest.ping() < 0 ? "— мс" : latest.ping() + " мс") + " · " + time(latest.time())
+                : active.label();
         Probe.Speed speed = store.speed(active.key());
-        view.setTextViewText(R.id.widget_status, busy ? "Проверяем связь…" : status);
-        view.setTextViewText(R.id.widget_route, vpn + "  ·  " + detail);
-        view.setTextViewText(R.id.widget_speed, speed == null ? "Скорость · откройте приложение"
-                : speed.text() + " · " + time(speed.time()));
+        view.setTextViewText(R.id.widget_status, busy ? "Проверяем…" : status);
+        view.setTextViewText(R.id.widget_route, route);
+        view.setTextViewText(R.id.widget_latency, latency);
+        view.setTextViewText(R.id.widget_speed, speed == null ? "Скорость —" : speed.text());
+        view.setContentDescription(R.id.widget_speed,
+                speed == null ? null : speed.text() + " · " + time(speed.time()));
         view.setOnClickPendingIntent(R.id.widget_root, PendingIntent.getActivity(context, 0,
                 new Intent(context, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));
         view.setOnClickPendingIntent(R.id.widget_refresh, PendingIntent.getBroadcast(context, 0,

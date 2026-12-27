@@ -40,7 +40,8 @@ public final class LinkScopeTest extends ActivityInstrumentationTestCase2<MainAc
         assertEquals(3, offline.failures());
         ComponentName provider = new ComponentName(activity, ScopeWidget.class);
         assertTrue(AppWidgetManager.getInstance(activity).getInstalledProviders().stream()
-                .anyMatch(item -> provider.equals(item.provider) && item.updatePeriodMillis == 1800000));
+                .anyMatch(item -> provider.equals(item.provider) && item.updatePeriodMillis == 1800000
+                        && item.targetCellWidth == 2 && item.targetCellHeight == 2));
     }
 
     public void testRefreshControlCompletesAndUpdatesDashboard() throws Exception {
