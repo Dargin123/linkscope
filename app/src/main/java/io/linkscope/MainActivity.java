@@ -282,7 +282,7 @@ public final class MainActivity extends Activity {
             return;
         }
         new AlertDialog.Builder(this).setTitle("Замер скорости")
-                .setMessage("Тест Cloudflare передаст до 6 МБ. На мобильной сети этот объём расходуется из вашего тарифа.")
+                .setMessage("Тест LibreSpeed передаст до 6 МБ. На мобильной сети этот объём расходуется из вашего тарифа.")
                 .setPositiveButton("Запустить", (dialog, which) -> runSpeed(target))
                 .setNegativeButton("Отмена", null).show();
     }

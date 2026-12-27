@@ -20,9 +20,10 @@ import java.util.regex.Pattern;
 final class Probe {
     private static final String TRACE = "https://www.cloudflare.com/cdn-cgi/trace";
     private static final String GOOGLE = "https://www.gstatic.com/generate_204";
-    private static final String SPEED = "https://speed.cloudflare.com/";
-    private static final int DOWNLOAD_BYTES = 5_000_000;
-    private static final int UPLOAD_BYTES = 1_000_000;
+    private static final String SPEED = "https://fra.speedtest.clouvider.net/backend/";
+    private static final int DOWNLOAD_MIB = 4;
+    private static final int DOWNLOAD_BYTES = DOWNLOAD_MIB * 1024 * 1024;
+    private static final int UPLOAD_BYTES = 1024 * 1024;
     private static final Pattern LOCATION = Pattern.compile("(?m)^loc=([A-Z]{2})\\r?$");
 
     interface Guard { boolean allowed(); }
@@ -137,7 +138,8 @@ final class Probe {
         int expected = upload ? UPLOAD_BYTES : DOWNLOAD_BYTES;
         HttpURLConnection connection = null;
         try {
-            connection = open(network, SPEED + (upload ? "__up" : "__down?bytes=" + expected), 5000);
+            String endpoint = upload ? "empty.php?r=" : "garbage.php?ckSize=" + DOWNLOAD_MIB + "&r=";
+            connection = open(network, SPEED + endpoint + start, 12000);
             byte[] buffer = new byte[32 * 1024];
             if (upload) {
                 connection.setRequestMethod("POST");
@@ -177,7 +179,7 @@ final class Probe {
     }
 
     private static void verifyTransfer(Guard guard, long start) throws IOException {
-        if (elapsed(start) > 18000 || !guard.allowed()) throw new IOException("Transfer interrupted");
+        if (elapsed(start) > 25000 || !guard.allowed()) throw new IOException("Transfer interrupted");
     }
 
     private static HttpURLConnection open(Network network, String path, int timeout) throws IOException {
