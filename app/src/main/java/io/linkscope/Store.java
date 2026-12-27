@@ -46,7 +46,6 @@ final class Store {
     void save(Probe.Reading reading) {
         synchronized (Store.class) {
             List<Probe.Reading> entries = history();
-            if (!entries.isEmpty() && entries.get(entries.size() - 1).time() >= reading.time()) return;
             entries.add(reading);
             JSONArray result = new JSONArray();
             for (int start = Math.max(0, entries.size() - LIMIT); start < entries.size(); start++) {

@@ -56,12 +56,13 @@ public final class LinkScopeTest extends ActivityInstrumentationTestCase2<MainAc
         }
         assertNotNull(refresh);
         Button control = refresh;
-        long baseline = System.currentTimeMillis();
+        Probe.Reading previous = new Store(activity).latest();
         instrumentation.runOnMainSync(control::performClick);
         for (int attempt = 0; attempt < 120; attempt++) {
             instrumentation.waitForIdleSync();
             Probe.Reading current = new Store(activity).latest();
-            if (control.isEnabled() && current != null && current.time() >= baseline) {
+            if (control.isEnabled() && current != null
+                    && (previous == null || current.time() != previous.time())) {
                 assertNotNull(find(root, "Состояние сети"));
                 assertNotNull(find(root, current.status()));
                 assertNotNull(find(root, "Настройки VPN"));
