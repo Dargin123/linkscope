@@ -1,0 +1,26 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/widget_bg" android:paddingStart="14dp"
+    android:paddingEnd="14dp" android:paddingTop="4dp" android:paddingBottom="8dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="LinkScope"
+            android:textSize="16sp" android:textStyle="bold" android:textColor="#F1F4F7" />
+        <TextView android:id="@+id/widget_refresh" android:layout_width="wrap_content"
+            android:minWidth="48dp" android:layout_height="48dp" android:gravity="center"
+            android:paddingStart="8dp" android:paddingEnd="4dp" android:background="?android:attr/selectableItemBackground"
+            android:text="Обновить" android:textSize="13sp" android:textColor="#A9CBFF" />
+    </LinearLayout>
+    <TextView android:id="@+id/widget_status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
+        android:text="Ожидает проверки" android:textSize="15sp" android:textStyle="bold"
+        android:textColor="#F1F4F7" />
+    <TextView android:id="@+id/widget_route" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
+        android:textSize="12sp" android:textColor="#AAB5C4" />
+    <TextView android:id="@+id/widget_speed" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
+        android:textSize="12sp" android:textColor="#AAB5C4" />
+</LinearLayout>
